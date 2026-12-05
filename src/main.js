@@ -1,14 +1,28 @@
+import { createGameController } from './game.js';
+
 const canvas = document.getElementById('game-canvas');
+const btnLevel1 = document.getElementById('btn-level-1');
+const btnLevel2 = document.getElementById('btn-level-2');
+const btnRestart = document.getElementById('btn-restart');
+const btnMute = document.getElementById('btn-mute');
 
 if (canvas) {
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1b1410';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#e0a94d';
-  ctx.font = 'bold 28px "Segoe UI", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('G0850: Loom Anemometer', canvas.width / 2, canvas.height / 2 - 12);
-  ctx.fillStyle = '#b8a993';
-  ctx.font = '16px "Segoe UI", sans-serif';
-  ctx.fillText('Initializing tapestry weaving loft...', canvas.width / 2, canvas.height / 2 + 20);
+  const controller = createGameController(canvas, {
+    onStateChange(state) {
+      if (btnMute) {
+        btnMute.textContent = state.muted ? 'Sound: Off' : 'Sound: On';
+      }
+      if (btnLevel1 && btnLevel2) {
+        btnLevel1.classList.toggle('btn-active', state.levelIndex === 0);
+        btnLevel2.classList.toggle('btn-active', state.levelIndex === 1);
+      }
+    },
+  });
+
+  btnLevel1?.addEventListener('click', () => controller.startLevel(0, true));
+  btnLevel2?.addEventListener('click', () => controller.startLevel(1, true));
+  btnRestart?.addEventListener('click', () => controller.restartCurrentLevel());
+  btnMute?.addEventListener('click', () => controller.toggleMute());
+
+  controller.start();
 }
