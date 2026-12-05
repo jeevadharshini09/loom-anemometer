@@ -1,0 +1,9 @@
+{
+  "name": "loom-anemometer",
+  "version": "1.0.0",
+  "description": "G0850: Loom Anemometer - 2D angle-driven stealth puzzle game in HTML5 Canvas",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/game.test.js"
+  }
+}
