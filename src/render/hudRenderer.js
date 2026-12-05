@@ -119,9 +119,9 @@ function renderBottomHint(ctx, state) {
 
   ctx.save();
   ctx.fillStyle = PALETTE.hudBg;
-  ctx.fillRect(160, CANVAS_HEIGHT - 36, CANVAS_WIDTH - 320, 26);
+  ctx.fillRect(110, CANVAS_HEIGHT - 36, CANVAS_WIDTH - 220, 26);
   ctx.strokeStyle = PALETTE.hudBorder;
-  ctx.strokeRect(160, CANVAS_HEIGHT - 36, CANVAS_WIDTH - 320, 26);
+  ctx.strokeRect(110, CANVAS_HEIGHT - 36, CANVAS_WIDTH - 220, 26);
 
   ctx.fillStyle = PALETTE.textLight;
   ctx.font = '12px "Segoe UI", sans-serif';
