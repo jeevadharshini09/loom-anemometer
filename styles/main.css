@@ -110,6 +110,12 @@ body {
   background: rgba(224, 169, 77, 0.32);
 }
 
+.btn-active {
+  background: rgba(74, 184, 168, 0.22);
+  color: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
 .stage-wrap {
   width: 100%;
   display: flex;
@@ -126,6 +132,8 @@ body {
   max-width: 960px;
   aspect-ratio: 16 / 10;
   display: block;
+  touch-action: none;
+  user-select: none;
 }
 
 .controls-bar {

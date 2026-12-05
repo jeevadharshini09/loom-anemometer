@@ -149,22 +149,60 @@ export function createInputManager(canvas, getState, callbacks = {}) {
     inputState.moveTarget = { x, y };
   }
 
+  function updateCursor(state, x, y) {
+    if (state.mode !== GAME_STATES.PLAYING) {
+      canvas.style.cursor = 'pointer';
+      return;
+    }
+    if (inputState.draggingNodeId) {
+      canvas.style.cursor = 'grabbing';
+      return;
+    }
+    const hoverNode = findNearestNode(state, x, y, GAME_CONFIG.rotorRadius + 24);
+    if (hoverNode) {
+      if (hoverNode.node.locked) {
+        canvas.style.cursor = 'not-allowed';
+        return;
+      }
+      const inReach =
+        distance(state.player.x, state.player.y, hoverNode.node.x, hoverNode.node.y) <=
+        GAME_CONFIG.interactRadius + 10;
+      canvas.style.cursor = inReach ? 'grab' : 'pointer';
+      return;
+    }
+    canvas.style.cursor = 'crosshair';
+  }
+
   function handlePointerMove(event) {
     const { x, y } = toCanvasCoords(event.clientX, event.clientY);
     inputState.pointerX = x;
     inputState.pointerY = y;
 
+    const state = getState();
     if (inputState.draggingNodeId) {
-      updateDragAngle(getState(), x, y);
+      updateDragAngle(state, x, y);
     }
+    updateCursor(state, x, y);
   }
 
   function handlePointerUp() {
+    inputState.draggingNodeId = null;
+    updateCursor(getState(), inputState.pointerX, inputState.pointerY);
+  }
+
+  function handleWindowBlur() {
+    inputState.up = false;
+    inputState.down = false;
+    inputState.left = false;
+    inputState.right = false;
+    inputState.rotateCcw = false;
+    inputState.rotateCw = false;
     inputState.draggingNodeId = null;
   }
 
   window.addEventListener('keydown', handleKeyDown);
   window.addEventListener('keyup', handleKeyUp);
+  window.addEventListener('blur', handleWindowBlur);
   canvas.addEventListener('pointerdown', handlePointerDown);
   window.addEventListener('pointermove', handlePointerMove);
   window.addEventListener('pointerup', handlePointerUp);
@@ -178,6 +216,7 @@ export function createInputManager(canvas, getState, callbacks = {}) {
     destroy() {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', handleWindowBlur);
       canvas.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);

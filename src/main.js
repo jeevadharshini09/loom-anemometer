@@ -19,10 +19,22 @@ if (canvas) {
     },
   });
 
-  btnLevel1?.addEventListener('click', () => controller.startLevel(0, true));
-  btnLevel2?.addEventListener('click', () => controller.startLevel(1, true));
-  btnRestart?.addEventListener('click', () => controller.restartCurrentLevel());
-  btnMute?.addEventListener('click', () => controller.toggleMute());
+  btnLevel1?.addEventListener('click', () => {
+    controller.startLevel(0, true);
+    btnLevel1.blur();
+  });
+  btnLevel2?.addEventListener('click', () => {
+    controller.startLevel(1, true);
+    btnLevel2.blur();
+  });
+  btnRestart?.addEventListener('click', () => {
+    controller.restartCurrentLevel();
+    btnRestart.blur();
+  });
+  btnMute?.addEventListener('click', () => {
+    controller.toggleMute();
+    btnMute.blur();
+  });
 
   controller.start();
 }
